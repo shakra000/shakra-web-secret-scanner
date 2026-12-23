@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before you paste it into an AI chat · Shakra</title>
+<meta name="description" content="Check text for API keys, passwords, card numbers, emails and internal addresses before you paste it into a chat bot. Runs in the browser, no account, no cookies.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M11 8h11l-4 8 4 8H11l4-8z' fill='%23ff2f4d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="https://shakrama.blogspot.com/" title="Shakra, free coding and cyber security lessons">
+    <img class="brand-logo" src="logo.png" alt="Shakra logo" width="52" height="52">
+    <span class="brand-text">
+      <span class="mark">SHAKRA<span class="slash">/</span></span>
+      <span class="tag">Free coding &amp; cyber security lessons · تعلّم البرمجة والأمن السيبراني مجاناً</span>
+    </span>
+  </a>
+  <nav class="links" aria-label="Shakra links">
+    <a href="https://shakrama.blogspot.com/">Blog</a>
+    <a href="https://github.com/shakra000">GitHub</a>
+    <a href="https://www.youtube.com/@Shakra_2200">YouTube</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Before you paste it into an AI chat</h1>
+  <p class="lede">People paste a stack trace, a config file or a whole log into a chat bot to get help, and the keys, the card number and the client's email go with it. Paste the text here first: it shows what is in there, why it was flagged, and gives you a copy with those values replaced so you can ask your question without handing over the secrets.</p>
+  <p class="lede ar" lang="ar" dir="rtl">كتير ناس بيلصقوا سجل خطأ أو ملف إعدادات أو لوق كامل بشات بوت ليساعدهم، وبيطلع معهن المفاتيح ورقم البطاقة وإيميل الزبون. الصق النص هون أول: بيقول لك شو في جواه وليش انتبه إله، وبيعطيك نسخة محجوبة تقدر تسأل سؤالك بلا ما تسلّم الأسرار.</p>
+
+  <div class="layout">
+    <section class="card input-col" aria-label="Paste your text">
+      <h2>1. The text you want to paste</h2>
+      <label class="field-label" for="input">Paste it here, nothing leaves this tab</label>
+      <textarea id="input" spellcheck="false" dir="ltr" placeholder="The deploy fails on the staging box (10.0.4.21) and I think the key AKIAIOSFODNN7EXAMPLE is wrong"></textarea>
+      <div class="toolbar">
+        <button type="button" class="primary" id="sample">Try it with a sample</button>
+        <button type="button" class="ghost" id="clear">Clear</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="card result-col" aria-label="What is in the text">
+      <div class="result-head">
+        <h2>What is in the text</h2>
+        <p id="summary" class="summary">Nothing pasted yet.</p>
+      </div>
+      <div id="rows" class="rows" role="table" aria-label="Each finding with its line and reason"></div>
+
+      <div class="redacted">
+        <h2>2. The copy you can paste</h2>
+        <label class="field-label" for="redacted">Same text, secrets replaced</label>
+        <textarea id="redacted" spellcheck="false" dir="ltr" readonly></textarea>
+        <div class="toolbar">
+          <button type="button" class="primary" id="copy" disabled>Copy the redacted text</button>
+        </div>
+        <p class="hint">What changed, line by line, so you can see nothing else was touched:</p>
+        <ul id="changes" class="changes"></ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="card limits">
+    <h2>What this does not do</h2>
+    <ul>
+      <li>It is a <strong>pattern check, not a guarantee</strong>. It knows the shapes that are common and written down, and it will miss a secret written in an unusual way, split over lines, or encoded.</li>
+      <li>It can <strong>flag innocent text</strong>: a test card number, an example key from a tutorial, a name in a folder path. Every finding says why it matched so you can judge it yourself.</li>
+      <li>A card number is only flagged when it passes the same checksum real cards pass, and an IBAN only when its checksum is valid. That cuts noise and still is not proof.</li>
+      <li>It cannot see what the chat service does with your text after you send it, and it cannot un-send anything. The copy step is the point.</li>
+      <li>Nothing is uploaded and there are no cookies: the check runs in this tab, and the only network call on this page is the visit counter in the footer.</li>
+    </ul>
+  </section>
+
+  <p class="note">If a key was already pasted somewhere, treat it as burned: rotate it. Redacting a copy is for the next paste, not a fix for the last one.</p>
+</main>
+
+<footer>
+  <p>Built by <a href="https://shakrama.blogspot.com/">Shakra</a> · MIT licence · No cookies, no personal data. Visits: <span id="visits">&mdash;</span>.
+     <span class="foot-links"><a href="https://shakrama.blogspot.com/">Blog</a> · <a href="https://github.com/shakra000">GitHub</a> · <a href="https://www.youtube.com/@Shakra_2200">YouTube</a></span></p>
+</footer>
+
+<script src="secrets.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var el = document.getElementById("visits");
+  if (!el || !window.fetch) return;
+  fetch("https://abacus.jasoncameron.dev/hit/shakra-tools/shakra-web-secret-scanner", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (data) { if (data && typeof data.value === "number") el.textContent = data.value; })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
