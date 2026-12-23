@@ -385,8 +385,12 @@ footer a { color: var(--text); }
 }
 @media print {
   .finding { display: block !important; border-bottom: 1px solid #ddd !important; padding: 6px 2px !important; }
-  .sev, .flabel, .fdetail, .fdetail b, .changes { color: #000 !important; }
-  .changes code { color: #000 !important; border-color: #999 !important; }
-  .redacted textarea { border: 1px solid #999 !important; color: #000 !important; background: #fff !important; }
+  .sev { display: inline-block !important; width: 52px !important; margin-right: 8px !important; color: #000 !important; border-color: #999 !important; background: none !important; }
+  .flabel { display: inline-block !important; width: 150px !important; margin-right: 6px !important; color: #000 !important; }
+  .fdetail { display: inline !important; color: #000 !important; }
+  .fdetail b { color: #000 !important; }
+  .changes { color: #000 !important; }
+  .changes code { color: #000 !important; background: none !important; border-color: #999 !important; }
+  .redacted textarea { border: 1px solid #999 !important; color: #000 !important; background: #fff !important; min-height: 260px !important; }
   .limits { display: none !important; }
 }
