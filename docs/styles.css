@@ -393,4 +393,13 @@ footer a { color: var(--text); }
   .changes code { color: #000 !important; background: none !important; border-color: #999 !important; }
   .redacted textarea { border: 1px solid #999 !important; color: #000 !important; background: #fff !important; min-height: 260px !important; }
   .limits { display: none !important; }
+  html, body { font-size: 9pt !important; }
+  .finding { padding: 3px 2px !important; }
+  .sev { width: 62px !important; min-width: 62px !important; margin-right: 6px !important; font-size: 6.6pt !important; letter-spacing: 0 !important; padding: 2px 0 !important; text-align: center !important; }
+  .flabel { width: 120px !important; margin-right: 4px !important; font-size: 8.5pt !important; }
+  .fdetail { font-size: 8.5pt !important; }
+  .changes { font-size: 8.5pt !important; }
+  .changes li { margin-bottom: 2px !important; }
+  .redacted textarea { min-height: 168px !important; font-size: 8pt !important; }
+  h2 { margin-top: 8px !important; }
 }
